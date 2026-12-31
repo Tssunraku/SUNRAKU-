@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -9,6 +8,7 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
 margin:0;
 min-height:100vh;
@@ -17,109 +17,268 @@ color:white;
 font-family:Arial,sans-serif;
 overflow-x:hidden;
 }
+
 #fireworks{
-position:fixed;inset:0;width:100%;height:100%;
-pointer-events:none;z-index:0;
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+pointer-events:none;
+z-index:0;
 }
+
+/* FIRST PAGE */
+#welcomePage{
+position:fixed;
+inset:0;
+z-index:10;
+display:flex;
+align-items:center;
+justify-content:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+background:radial-gradient(ellipse at 50% 30%,#32105c,#100724 55%,#05030d);
+}
+
+.welcome-brand{
+font-size:clamp(35px,9vw,65px);
+font-weight:900;
+font-style:italic;
+letter-spacing:4px;
+color:#e9caff;
+text-shadow:0 0 20px #ae40ff;
+}
+
+.welcome-title{
+font-size:clamp(25px,6vw,43px);
+color:#ffd66b;
+margin-top:35px;
+font-weight:bold;
+text-shadow:0 0 15px #ff9900;
+}
+
+.welcome-year{
+font-size:clamp(65px,17vw,120px);
+font-weight:1000;
+background:linear-gradient(#fff7a0,#ffbd20,#ff7800);
+background-clip:text;
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.click-button{
+margin-top:35px;
+padding:18px 40px;
+border-radius:50px;
+border:2px solid #e4a0ff;
+font-size:22px;
+font-weight:bold;
+color:white;
+background:linear-gradient(135deg,#b000ff,#5400a8);
+box-shadow:0 0 25px #b000ff;
+cursor:pointer;
+animation:clickGlow 1.5s infinite alternate;
+}
+
+@keyframes clickGlow{
+from{box-shadow:0 0 12px #b000ff}
+to{box-shadow:0 0 35px #e3a4ff}
+}
+
+.welcome-footer{
+margin-top:35px;
+color:#d5b8ef;
+font-size:14px;
+}
+
+/* MAIN PAGE */
+#mainPage{display:none}
+
 header{
-position:relative;z-index:2;
-display:flex;align-items:center;
+position:relative;
+z-index:2;
+display:flex;
+align-items:center;
 justify-content:space-between;
 padding:15px 6%;
 border-bottom:2px solid #bd36ff;
 box-shadow:0 5px 20px #a000ff66;
 background:#09051ccc;
 }
+
 .brand{
 font-size:clamp(24px,5vw,43px);
-font-weight:900;font-style:italic;
-letter-spacing:3px;color:#e9caff;
+font-weight:900;
+font-style:italic;
+letter-spacing:3px;
+color:#e9caff;
 text-shadow:0 0 15px #ae40ff;
 }
+
 .tagline{font-size:13px;color:#ffcf72;margin-top:5px}
+
 .header-right{
-color:#ffd66b;font-size:14px;
+color:#ffd66b;
+font-size:14px;
 border:1px solid #c04cff;
-border-radius:30px;padding:10px 15px;
+border-radius:30px;
+padding:10px 15px;
 }
+
 main{
-position:relative;z-index:1;
-max-width:900px;margin:auto;
-padding:25px 15px;text-align:center;
+position:relative;
+z-index:1;
+max-width:900px;
+margin:auto;
+padding:25px 15px;
+text-align:center;
 }
-.small-title{font-size:clamp(25px,6vw,45px);font-style:italic;margin-top:20px}
+
+.small-title{
+font-size:clamp(25px,6vw,45px);
+font-style:italic;
+margin-top:20px;
+}
+
 .new-year{
 font-size:clamp(65px,17vw,145px);
-font-weight:1000;line-height:1.1;
+font-weight:1000;
+line-height:1.1;
 background:linear-gradient(#fff7a0,#ffbd20,#ff7800);
-background-clip:text;-webkit-background-clip:text;
+background-clip:text;
+-webkit-background-clip:text;
 color:transparent;
 filter:drop-shadow(0 0 14px #ff9b00);
 animation:glow 2s infinite alternate;
 }
+
 @keyframes glow{
 from{filter:drop-shadow(0 0 8px #ffad00)}
 to{filter:drop-shadow(0 0 30px #ff6a00)}
 }
+
 .ribbon{
 display:inline-block;
 background:linear-gradient(90deg,#4a00a5,#a500ff,#4a00a5);
-border:2px solid #e3a4ff;border-radius:12px;
+border:2px solid #e3a4ff;
+border-radius:12px;
 padding:12px 22px;
 font-size:clamp(17px,4vw,25px);
-font-weight:bold;box-shadow:0 0 20px #b000ff;
+font-weight:bold;
+box-shadow:0 0 20px #b000ff;
 }
+
 .message{
-margin:25px auto;padding:25px 15px;
-max-width:680px;background:#10051edb;
-border:2px solid #ffbc45;border-radius:22px;
+margin:25px auto;
+padding:25px 15px;
+max-width:680px;
+background:#10051edb;
+border:2px solid #ffbc45;
+border-radius:22px;
 box-shadow:0 0 25px #ffae3544;
 font-size:clamp(16px,3.8vw,22px);
 line-height:1.9;
 }
+
 .highlight{color:#ffd43b;font-weight:bold}
+
 .controls{
-display:flex;justify-content:center;
-flex-wrap:wrap;gap:12px;margin:25px 0;
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:12px;
+margin:25px 0;
 }
+
 button{
-padding:15px 23px;border-radius:40px;
+padding:15px 23px;
+border-radius:40px;
 border:2px solid #e4a0ff;
-font-size:16px;font-weight:bold;
-cursor:pointer;color:white;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+color:white;
 background:linear-gradient(135deg,#b000ff,#5400a8);
 box-shadow:0 0 18px #b000ff77;
 }
+
 button:active{transform:scale(.96)}
-.stop{background:#170a22;border-color:#ff9bce}
+
+.stop{
+background:#170a22;
+border-color:#ff9bce;
+}
+
 .features{
-display:grid;grid-template-columns:repeat(4,1fr);
-gap:8px;margin:35px 0 20px;padding:18px 5px;
-border:1px solid #7c21bb;border-radius:22px;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:8px;
+margin:35px 0 20px;
+padding:18px 5px;
+border:1px solid #7c21bb;
+border-radius:22px;
 background:#10051cdd;
 }
-.feature{font-size:14px;line-height:1.6;padding:8px 3px}
+
+.feature{
+font-size:14px;
+line-height:1.6;
+padding:8px 3px;
+}
+
 .feature:not(:last-child){border-right:1px solid #a83bff}
-.feature span{display:block;font-size:26px;margin-bottom:5px}
+
+.feature span{
+display:block;
+font-size:26px;
+margin-bottom:5px;
+}
+
 footer{
-position:relative;z-index:2;text-align:center;
-padding:22px 10px;color:#d5b8ef;font-size:14px;
+position:relative;
+z-index:2;
+text-align:center;
+padding:22px 10px;
+color:#d5b8ef;
+font-size:14px;
 border-top:1px solid #9b24d4;
 }
+
 @media(max-width:550px){
 header{padding:13px 10px}
 .header-right{font-size:11px;padding:8px}
 .features{grid-template-columns:repeat(2,1fr)}
 .feature:nth-child(2){border-right:none}
 .feature:nth-child(1),.feature:nth-child(2){
-border-bottom:1px solid #7c21bb}
+border-bottom:1px solid #7c21bb
+}
 .message{padding:18px 12px}
 }
 </style>
 </head>
 
 <body>
+
 <canvas id="fireworks"></canvas>
+
+<!-- FIRST PAGE -->
+<section id="welcomePage">
+<div class="welcome-brand">✦ SUNRAKU ✦</div>
+<div class="welcome-title">HAPPY NEW YEAR</div>
+<div class="welcome-year">2027</div>
+
+<button class="click-button" onclick="openWishPage()">
+✨ CLICK HERE ✨
+</button>
+
+<div class="welcome-footer">
+खुशियों के नए सफर के लिए ❤️
+</div>
+</section>
+
+<!-- SECOND PAGE -->
+<div id="mainPage">
 
 <header>
 <div>
@@ -130,6 +289,7 @@ border-bottom:1px solid #7c21bb}
 </header>
 
 <main>
+
 <div class="small-title">Happy</div>
 <div class="small-title" style="color:#ffc44e">New Year</div>
 <div class="new-year">2027</div>
@@ -159,6 +319,7 @@ border-bottom:1px solid #7c21bb}
 <div class="feature"><span>🏆</span>सफलता की शुभकामनाएँ</div>
 <div class="feature"><span>😊</span>सदैव खुश रहें</div>
 </div>
+
 </main>
 
 <footer>
@@ -166,17 +327,33 @@ Made with ❤️ by SUNRAKU
 <br><br>© 2027 SUNRAKU
 </footer>
 
+</div>
+
 <script>
 let voiceStopped=false;
+let fireworksStarted=false;
+
+function openWishPage(){
+document.getElementById("welcomePage").style.display="none";
+document.getElementById("mainPage").style.display="block";
+
+if(!fireworksStarted){
+fireworksStarted=true;
+animate();
+setInterval(createRocket,380);
+}
+}
 
 function speakWish(){
-if(!('speechSynthesis' in window))return;
+if(!("speechSynthesis" in window))return;
+
 voiceStopped=false;
 speechSynthesis.cancel();
 
 let speech=new SpeechSynthesisUtterance(
 "नमस्कार! आपका स्वागत है SUNRAKU में। आपको और आपके पूरे परिवार को नववर्ष 2027 की हार्दिक शुभकामनाएँ। नया साल आपके जीवन में सुख, शांति, सफलता और ढेर सारी खुशियाँ लेकर आए। आपका हर सपना पूरा हो। धन्यवाद!"
 );
+
 speech.lang="hi-IN";
 speech.rate=0.88;
 speech.pitch=0.85;
@@ -184,7 +361,9 @@ speech.volume=1;
 
 let voices=speechSynthesis.getVoices();
 let hindi=voices.find(v=>v.lang.toLowerCase().startsWith("hi"));
+
 if(hindi)speech.voice=hindi;
+
 speechSynthesis.speak(speech);
 }
 
@@ -196,26 +375,32 @@ speechSynthesis.cancel();
 // FIREWORKS
 const canvas=document.getElementById("fireworks");
 const ctx=canvas.getContext("2d");
+
 let particles=[],rockets=[];
 
 function resize(){
 canvas.width=window.innerWidth;
 canvas.height=window.innerHeight;
 }
+
 resize();
 window.addEventListener("resize",resize);
 
-const colors=["#ff36c7","#ffd700","#00d9ff",
-"#a855ff","#ff6038","#ffffff","#75ffae"];
+const colors=[
+"#ff36c7","#ffd700","#00d9ff",
+"#a855ff","#ff6038","#ffffff","#75ffae"
+];
 
 function createRocket(){
 let side=Math.random()<0.5;
+
 let x=side?
 Math.random()*canvas.width*.35:
 canvas.width*.65+Math.random()*canvas.width*.35;
 
 rockets.push({
-x:x,y:canvas.height+10,
+x:x,
+y:canvas.height+10,
 targetY:Math.random()*canvas.height*.55+70,
 speed:Math.random()*3+5,
 color:colors[Math.floor(Math.random()*colors.length)]
@@ -226,12 +411,14 @@ function explode(x,y,color){
 for(let i=0;i<85;i++){
 let angle=Math.random()*Math.PI*2;
 let speed=Math.random()*5+1;
+
 particles.push({
 x:x,y:y,
 vx:Math.cos(angle)*speed,
 vy:Math.sin(angle)*speed,
 life:Math.random()*45+35,
-maxLife:80,color:color,
+maxLife:80,
+color:color,
 size:Math.random()*2.5+1
 });
 }
@@ -242,6 +429,7 @@ ctx.clearRect(0,0,canvas.width,canvas.height);
 
 rockets.forEach((r,i)=>{
 r.y-=r.speed;
+
 ctx.fillStyle=r.color;
 ctx.beginPath();
 ctx.arc(r.x,r.y,3,0,Math.PI*2);
@@ -265,6 +453,7 @@ ctx.globalAlpha=Math.max(0,p.life/p.maxLife);
 ctx.fillStyle=p.color;
 ctx.shadowBlur=12;
 ctx.shadowColor=p.color;
+
 ctx.beginPath();
 ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
 ctx.fill();
@@ -274,18 +463,11 @@ if(p.life<=0)particles.splice(i,1);
 
 ctx.globalAlpha=1;
 ctx.shadowBlur=0;
+
+if(fireworksStarted){
 requestAnimationFrame(animate);
 }
-
-animate();
-setInterval(createRocket,380);
-
-// Welcome voice attempt
-window.addEventListener("load",()=>{
-setTimeout(()=>{
-if(!voiceStopped)speakWish();
-},1500);
-});
+}
 </script>
 
 </body>
